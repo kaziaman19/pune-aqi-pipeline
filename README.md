@@ -28,6 +28,8 @@ October and November air worsens as winter arrives.
 | Window +1 to +2 days | +18% | -16% to +65% | 0.33 |
 | Window 0 to +5 days | +4% | -16% to +29% | 0.69 |
 
+![Diwali study page](docs/figures/dashboard_study.jpg)
+
 ![Event study](docs/figures/event_study.png)
 
 **The night itself is another matter.** On Diwali night 2026, median PM2.5 across Pune's available
@@ -97,7 +99,8 @@ python -m pipeline        # or: fetch, build, study
 pytest
 ```
 
-**Dashboard:** open `powerbi/PuneAQI.pbip` in Power BI Desktop and press **Refresh**. It reads the
+**Dashboard:** open `powerbi/PuneAQI.pbip` in Power BI Desktop and press **Refresh**. A new copy opens
+empty and may need **Refresh now** twice. It reads the
 daily results from this repository. To use your own local run, go to *Transform data > Edit
 parameters* and set `DataFolder` to your `exports\` folder, ending in a backslash.
 
