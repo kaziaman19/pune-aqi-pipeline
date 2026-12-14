@@ -1,4 +1,8 @@
-"""Live CPCB feed: the current 24-hour AQI at every monitoring station in India."""
+"""Live CPCB feed: the current 24-hour AQI at every monitoring station in India.
+
+CPCB's server does not answer requests from GitHub's cloud, so this source refreshes only
+when the pipeline runs on a computer in India.
+"""
 import logging
 from datetime import datetime
 
@@ -42,7 +46,7 @@ def parse(xml: bytes, fetched_at: datetime) -> pd.DataFrame:
 
 
 def fetch() -> None:
-    r = session().get(LIVE_URL, timeout=90)
+    r = session().get(LIVE_URL, timeout=(10, 60))
     r.raise_for_status()
     df = parse(r.content, datetime.now(IST))
     if df.empty:

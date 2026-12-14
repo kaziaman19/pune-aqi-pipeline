@@ -1,3 +1,5 @@
+# CPCB's live feed is unreachable from GitHub, so this run refreshes every other source.
+# 'Run and Publish.bat' adds the live feed from a local computer.
 name: Daily pipeline
 
 on:
@@ -19,8 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -31,7 +33,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data exports docs/figures
+          git add data/openaq data/weather exports docs/figures
           git diff --cached --quiet && exit 0
           git commit -m "Refresh data $(date -u +%F)"
           git pull --rebase

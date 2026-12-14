@@ -8,9 +8,9 @@ sources:
       - name: station_readings
         description: Snapshots of CPCB's live station feed.
         loaded_at_field: fetched_at
+        # Warn only: the cloud run cannot reach this feed, so it goes stale between local runs.
         freshness:
           warn_after: {count: 36, period: hour}
-          error_after: {count: 96, period: hour}
       - name: openaq_hourly
         description: Hourly PM2.5 and PM10 at CPCB stations. Hours are labelled by their end.
       - name: weather_daily

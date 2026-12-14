@@ -68,7 +68,11 @@ flowchart LR
 | `analysis/` | The Diwali study and its charts |
 | `powerbi/` | The dashboard, as a Power BI project |
 | `exports/` | Clean CSVs the dashboard reads |
-| `.github/workflows/` | Runs everything daily at about 4:15 pm IST |
+| `.github/workflows/` | Cloud run, daily at about 4:15 pm IST |
+
+**Cloud and local runs.** CPCB's live server does not answer GitHub's cloud, so the daily cloud run
+refreshes station readings (about four days behind), weather, tests and the study. The "Live now"
+page updates when someone runs the pipeline from a computer in India and publishes it.
 
 The tests earned their place. One compares the station-based AQI with the official bulletin, and it
 failed on the first build: Pune's estimate read about 30% low, because OpenAQ carries only some of
@@ -77,8 +81,12 @@ scaled per city, and the test still warns about Pune on every run.
 
 ## Run it
 
-**Windows:** double-click `Run Pipeline.bat`. The first run installs what it needs and takes a few
+**Windows:** double-click one of these. The first run installs what it needs and takes a few
 minutes. You need [Python](https://www.python.org/downloads/) first.
+
+- `Run and Publish.bat` refreshes everything, live feed included, and pushes it to GitHub, where the
+  dashboard reads it. This needs write access to the repository.
+- `Run Pipeline.bat` does the same without publishing.
 
 **Mac or Linux** (Python 3.10 to 3.13):
 
