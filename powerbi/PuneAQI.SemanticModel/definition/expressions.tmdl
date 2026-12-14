@@ -1,0 +1,19 @@
+/// Where the pipeline's exports live: a folder path ending in \, or a web address ending in /.
+expression DataFolder = "https://raw.githubusercontent.com/kaziaman19/pune-aqi-pipeline/main/exports/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: e63388a4-776f-5166-96f2-288effe9584f
+
+	annotation PBI_ResultType = Text
+
+/// Reads one exported CSV from DataFolder.
+expression LoadCsv =
+		(name as text) as table =>
+		let
+			Source = if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder, [RelativePath = name & ".csv"]) else File.Contents(DataFolder & name & ".csv"),
+			Parsed = Csv.Document(Source, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			Promoted = Table.PromoteHeaders(Parsed, [PromoteAllScalars = true])
+		in
+			Promoted
+	lineageTag: 58adf19a-5fb9-5016-8d68-76c653d527de
+
+	annotation PBI_ResultType = Function
+

@@ -1,0 +1,17 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: aqi_bulletins
+        description: CPCB daily city AQI bulletins, 2015-05 to 2025-12.
+      - name: station_readings
+        description: Snapshots of CPCB's live station feed.
+        loaded_at_field: fetched_at
+        freshness:
+          warn_after: {count: 36, period: hour}
+          error_after: {count: 96, period: hour}
+      - name: openaq_hourly
+        description: Hourly PM2.5 and PM10 at CPCB stations. Hours are labelled by their end.
+      - name: weather_daily
+        description: ERA5 daily weather for study cities.

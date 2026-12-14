@@ -1,0 +1,23 @@
+city,state,latitude,longitude,study_role
+Pune,Maharashtra,18.5204,73.8567,treated
+Mumbai,Maharashtra,19.0760,72.8777,treated_panel
+Navi Mumbai,Maharashtra,19.0330,73.0297,treated_panel
+Thane,Maharashtra,19.2183,72.9781,treated_panel
+Nagpur,Maharashtra,21.1458,79.0882,treated_panel
+Nashik,Maharashtra,19.9975,73.7898,treated_panel
+Solapur,Maharashtra,17.6599,75.9064,treated_panel
+Chandrapur,Maharashtra,19.9615,79.2961,treated_panel
+Aurangabad (Maharashtra),Maharashtra,19.8762,75.3433,treated_panel
+Thiruvananthapuram,Kerala,8.5241,76.9366,comparison
+Kochi,Kerala,9.9312,76.2673,comparison
+Kozhikode,Kerala,11.2588,75.7804,comparison
+Kannur,Kerala,11.8745,75.3704,comparison
+Thrissur,Kerala,10.5276,76.2144,comparison
+Kollam,Kerala,8.8932,76.6141,comparison
+Pimpri-Chinchwad,Maharashtra,18.6298,73.7997,dashboard_only
+Delhi,Delhi,28.6139,77.2090,dashboard_only
+Bengaluru,Karnataka,12.9716,77.5946,dashboard_only
+Chennai,Tamil Nadu,13.0827,80.2707,dashboard_only
+Hyderabad,Telangana,17.3850,78.4867,dashboard_only
+Kolkata,West Bengal,22.5726,88.3639,dashboard_only
+Ahmedabad,Gujarat,23.0225,72.5714,dashboard_only

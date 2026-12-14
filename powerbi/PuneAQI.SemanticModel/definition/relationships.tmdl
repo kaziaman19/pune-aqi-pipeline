@@ -1,0 +1,8 @@
+relationship 76874ade-e5a1-5728-8159-14bfcab2ef56
+	fromColumn: 'City Day'.Date
+	toColumn: Date.Date
+
+relationship 0fb1bd41-9c72-5b36-976b-2f89f2092905
+	fromColumn: 'City Day'.City
+	toColumn: City.City
+

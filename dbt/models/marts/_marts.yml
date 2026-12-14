@@ -1,0 +1,43 @@
+version: 2
+models:
+  - name: dim_city
+    columns:
+      - name: city
+        data_tests: [unique, not_null]
+  - name: dim_date
+    columns:
+      - name: date
+        data_tests: [unique, not_null]
+  - name: mart_city_day
+    description: Daily AQI for tracked cities, feeding the dashboard.
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [city, date]}
+    columns:
+      - name: city
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_city'), field: city}
+      - name: date
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_date'), field: date}
+      - name: category
+        data_tests: [not_null]
+      - name: source
+        data_tests:
+          - accepted_values:
+              arguments: {values: [CPCB bulletin, Station estimate, Live snapshot]}
+  - name: mart_station_latest
+    description: Latest AQI at every station in the live feed.
+    columns:
+      - name: station
+        data_tests: [unique, not_null]
+  - name: mart_diwali_window
+    description: City-days around each Diwali, joined to weather.
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [city, date]}
+    columns:
+      - name: wind_kmh
+        data_tests: [not_null]

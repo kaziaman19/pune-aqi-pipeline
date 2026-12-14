@@ -1,0 +1,43 @@
+table 'Study Years'
+	lineageTag: 7e0ba858-7d55-5006-8e09-a6de45e1bf0e
+
+	measure 'Yearly Effect %' = AVERAGE('Study Years'[Effect %])
+		formatString: +0;-0
+		lineageTag: a39fe0f6-b0a5-5fc6-b991-ceae19b7a20e
+
+	column 'Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a1c54b2-eeb7-56a9-8adc-e2e37ab66372
+		summarizeBy: none
+		sourceColumn: Year
+
+	column 'Log Effect'
+		dataType: double
+		lineageTag: 3b845508-7aab-5264-be18-06e4e28dcbf4
+		summarizeBy: none
+		sourceColumn: Log Effect
+
+	column 'Sample'
+		dataType: string
+		lineageTag: 5886fa4d-5b5d-579c-bcc0-956309afc789
+		summarizeBy: none
+		sourceColumn: Sample
+
+	column 'Effect %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: f85fed7f-5c05-551c-851e-4f51877bef0d
+		summarizeBy: none
+		sourceColumn: Effect %
+
+	partition 'Study Years' = m
+		mode: import
+		source =
+				let
+					Source = LoadCsv("study_yearly"),
+					Renamed = Table.RenameColumns(Source, {{"year", "Year"}, {"log_effect", "Log Effect"}, {"sample", "Sample"}, {"effect_pct", "Effect %"}}),
+					Typed = Table.TransformColumnTypes(Renamed, {{"Year", Int64.Type}, {"Log Effect", type number}, {"Sample", type text}, {"Effect %", type number}}, "en-US")
+				in
+					Typed
+

@@ -1,0 +1,87 @@
+table 'Station Now'
+	lineageTag: 21597e7d-0f9e-5126-99cb-f29295750e23
+
+	measure 'Station AQI' = AVERAGE('Station Now'[AQI])
+		formatString: 0
+		lineageTag: f1b7089e-edd9-5d1c-97f0-6151dc65fefc
+
+	measure 'Stations Reporting' = COUNTROWS('Station Now')
+		formatString: #,0
+		lineageTag: 9487c4b3-6f02-593c-9763-f0e2d6429110
+
+	measure 'Feed Time' = MAX('Station Now'[Observed At])
+		formatString: d mmm, h:nn AM/PM
+		lineageTag: 4e6cdb4c-065f-5281-9b18-5c937ae23ed4
+
+	measure 'Stations Poor or Worse' = COUNTROWS(FILTER('Station Now', 'Station Now'[AQI] > 200)) + 0
+		formatString: #,0
+		lineageTag: 17c8d8c5-d3cd-563c-97de-8fbfddf4981f
+
+	column 'Station'
+		dataType: string
+		lineageTag: f2f0bbd5-e30e-5d8b-82b5-efd693cdfd12
+		summarizeBy: none
+		sourceColumn: Station
+
+	column 'City'
+		dataType: string
+		lineageTag: e1c7acfc-8902-58bf-8ed7-23a9069aade2
+		summarizeBy: none
+		sourceColumn: City
+
+	column 'State'
+		dataType: string
+		lineageTag: 60b81abd-e93e-5985-ba24-6a51c38f4680
+		summarizeBy: none
+		sourceColumn: State
+
+	column 'Latitude'
+		dataType: double
+		dataCategory: Latitude
+		lineageTag: 2336286e-dbff-5007-8388-75fe4b4234fe
+		summarizeBy: none
+		sourceColumn: Latitude
+
+	column 'Longitude'
+		dataType: double
+		dataCategory: Longitude
+		lineageTag: 1e2145b7-03b1-5530-8b1a-0f8f14b77faf
+		summarizeBy: none
+		sourceColumn: Longitude
+
+	column 'Observed At'
+		dataType: dateTime
+		formatString: d mmm yyyy, h:nn AM/PM
+		lineageTag: fa046925-24cd-5a0d-8908-39e34479db12
+		summarizeBy: none
+		sourceColumn: Observed At
+
+	column 'AQI'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a1fe869-14c0-5b2c-b943-27adbfb63ccf
+		summarizeBy: none
+		sourceColumn: AQI
+
+	column 'Category'
+		dataType: string
+		lineageTag: 09a41d28-1cb7-5bd1-a223-caf00241797f
+		summarizeBy: none
+		sourceColumn: Category
+
+	column 'Main Pollutant'
+		dataType: string
+		lineageTag: b060c2c7-58e2-5b7f-9ddc-a74f003d03f3
+		summarizeBy: none
+		sourceColumn: Main Pollutant
+
+	partition 'Station Now' = m
+		mode: import
+		source =
+				let
+					Source = LoadCsv("mart_station_latest"),
+					Renamed = Table.RenameColumns(Source, {{"station", "Station"}, {"city", "City"}, {"state", "State"}, {"latitude", "Latitude"}, {"longitude", "Longitude"}, {"observed_at", "Observed At"}, {"aqi", "AQI"}, {"category", "Category"}, {"prominent_pollutant", "Main Pollutant"}}),
+					Typed = Table.TransformColumnTypes(Renamed, {{"Station", type text}, {"City", type text}, {"State", type text}, {"Latitude", type number}, {"Longitude", type number}, {"Observed At", type datetime}, {"AQI", Int64.Type}, {"Category", type text}, {"Main Pollutant", type text}}, "en-US")
+				in
+					Typed
+

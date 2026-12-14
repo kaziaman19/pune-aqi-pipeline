@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.duckdb
+*.duckdb.wal
+data/raw/aqi_bulletins.csv
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.user.yml
+logs/
+# Power BI local state
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

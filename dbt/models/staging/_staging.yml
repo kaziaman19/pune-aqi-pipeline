@@ -1,0 +1,55 @@
+version: 2
+models:
+  - name: stg_bulletins
+    description: One official AQI per city and day.
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [city, date]}
+    columns:
+      - name: city
+        data_tests: [not_null]
+      - name: date
+        data_tests: [not_null]
+      - name: aqi
+        data_tests:
+          - not_null
+          - in_range:
+              arguments: {min_value: 1, max_value: 999}
+      - name: category_reported
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Good, Satisfactory, Moderate, Poor, Very Poor, Severe]
+  - name: stg_station_readings
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [station, observed_at, pollutant]}
+    columns:
+      - name: station
+        data_tests: [not_null]
+      - name: sub_index
+        data_tests:
+          - in_range:
+              arguments: {min_value: 0, max_value: 999}
+  - name: stg_openaq_hourly
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [station_name, hour_ist, parameter]}
+    columns:
+      - name: parameter
+        data_tests:
+          - accepted_values:
+              arguments: {values: [pm25, pm10]}
+      - name: value
+        data_tests:
+          - in_range:
+              arguments: {min_value: 0, max_value: 2000}
+  - name: stg_weather
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [city, date]}
+    columns:
+      - name: temperature_c
+        data_tests:
+          - in_range:
+              arguments: {min_value: -5, max_value: 50}

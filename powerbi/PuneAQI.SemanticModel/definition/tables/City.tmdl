@@ -1,0 +1,46 @@
+table 'City'
+	lineageTag: 3e89f7f4-af07-5a46-94cc-f2b3c0ebb0ac
+
+	column 'City'
+		dataType: string
+		isKey
+		lineageTag: 7c1e1ed3-f0b9-5bf6-bc30-0f7957752585
+		summarizeBy: none
+		sourceColumn: City
+
+	column 'State'
+		dataType: string
+		lineageTag: 6afa97b2-3cac-5728-845d-da42dd6fd405
+		summarizeBy: none
+		sourceColumn: State
+
+	column 'Latitude'
+		dataType: double
+		dataCategory: Latitude
+		lineageTag: 998cd0ad-b6ab-5554-bfd7-7ca05435c5b5
+		summarizeBy: none
+		sourceColumn: Latitude
+
+	column 'Longitude'
+		dataType: double
+		dataCategory: Longitude
+		lineageTag: 6997dbb7-e8c8-5280-9d67-3a4395a25c1e
+		summarizeBy: none
+		sourceColumn: Longitude
+
+	column 'Study Role'
+		dataType: string
+		lineageTag: 74c11326-2373-5737-bff8-bdaed07e504d
+		summarizeBy: none
+		sourceColumn: Study Role
+
+	partition 'City' = m
+		mode: import
+		source =
+				let
+					Source = LoadCsv("dim_city"),
+					Renamed = Table.RenameColumns(Source, {{"city", "City"}, {"state", "State"}, {"latitude", "Latitude"}, {"longitude", "Longitude"}, {"study_role", "Study Role"}}),
+					Typed = Table.TransformColumnTypes(Renamed, {{"City", type text}, {"State", type text}, {"Latitude", type number}, {"Longitude", type number}, {"Study Role", type text}}, "en-US")
+				in
+					Typed
+

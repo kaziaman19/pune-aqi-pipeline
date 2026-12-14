@@ -1,0 +1,79 @@
+table 'Study Checks'
+	lineageTag: ae30e62a-5e54-52b8-b568-200a5c804198
+
+	measure 'Diwali Effect' = CALCULATE(MAX('Study Checks'[Effect %]), 'Study Checks'[Sort] = 1)
+		formatString: +0.0"%";-0.0"%"
+		lineageTag: 6f6974cd-43e0-5995-8cfa-4ceed5b56f1e
+
+	measure '95% Interval' = VAR lo = CALCULATE(MAX('Study Checks'[CI Low %]), 'Study Checks'[Sort] = 1) VAR hi = CALCULATE(MAX('Study Checks'[CI High %]), 'Study Checks'[Sort] = 1) RETURN FORMAT(lo, "+0;-0") & "% to " & FORMAT(hi, "+0;-0") & "%"
+		lineageTag: c0f1d5a9-a1b8-5669-8530-132c27d404c3
+
+	measure 'Exact p-value' = CALCULATE(MAX('Study Checks'[p-value]), 'Study Checks'[Sort] = 1)
+		formatString: 0.000
+		lineageTag: 53e90652-2781-5d0a-88ff-4b9601c72432
+
+	column 'Sort'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c2c88f0-a1e7-5f9e-99c8-8ac1388dd1cb
+		summarizeBy: none
+		sourceColumn: Sort
+
+	column 'Check'
+		dataType: string
+		lineageTag: 8fe2abe4-4225-5ea9-8038-3d0d03d04f5c
+		summarizeBy: none
+		sourceColumn: Check
+		sortByColumn: Sort
+
+	column 'Years'
+		dataType: int64
+		formatString: 0
+		lineageTag: dd79701c-23f0-5eb3-9e61-bf09802c6d95
+		summarizeBy: none
+		sourceColumn: Years
+
+	column 'Effect %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 8bdcfe4e-0ff7-534d-9e6d-5f2687583da9
+		summarizeBy: none
+		sourceColumn: Effect %
+
+	column 'CI Low %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: c8127da2-5604-5752-bcf5-e1ef51607daf
+		summarizeBy: none
+		sourceColumn: CI Low %
+
+	column 'CI High %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: e882af0f-ecc5-55e6-8edd-5d061d5d93af
+		summarizeBy: none
+		sourceColumn: CI High %
+
+	column 'p-value'
+		dataType: double
+		formatString: 0.000
+		lineageTag: c24f0621-582b-5314-b62f-5691ed764b0a
+		summarizeBy: none
+		sourceColumn: p-value
+
+	column 'Log Effect'
+		dataType: double
+		lineageTag: 98fc7190-6aa0-580e-a2f6-679734e9bba8
+		summarizeBy: none
+		sourceColumn: Log Effect
+
+	partition 'Study Checks' = m
+		mode: import
+		source =
+				let
+					Source = LoadCsv("study_robustness"),
+					Renamed = Table.RenameColumns(Source, {{"sort_order", "Sort"}, {"check", "Check"}, {"years", "Years"}, {"effect_pct", "Effect %"}, {"ci_low_pct", "CI Low %"}, {"ci_high_pct", "CI High %"}, {"p_value", "p-value"}, {"log_effect", "Log Effect"}}),
+					Typed = Table.TransformColumnTypes(Renamed, {{"Sort", Int64.Type}, {"Check", type text}, {"Years", Int64.Type}, {"Effect %", type number}, {"CI Low %", type number}, {"CI High %", type number}, {"p-value", type number}, {"Log Effect", type number}}, "en-US")
+				in
+					Typed
+

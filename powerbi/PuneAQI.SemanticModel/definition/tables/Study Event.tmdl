@@ -1,0 +1,52 @@
+table 'Study Event'
+	lineageTag: 1ba135a4-22ae-5bcc-82a9-521cb84deb4a
+
+	measure 'Gap vs Kerala %' = AVERAGE('Study Event'[Effect %])
+		formatString: +0;-0
+		lineageTag: 9a1c132f-7633-593e-9f04-20cca889e762
+
+	column 'Event Day'
+		dataType: int64
+		formatString: 0
+		lineageTag: b546ba85-a209-5768-ba04-860294ab8d6a
+		summarizeBy: none
+		sourceColumn: Event Day
+
+	column 'Years'
+		dataType: int64
+		formatString: 0
+		lineageTag: 79bdc9aa-7aa1-5568-bc44-8c94f029cc45
+		summarizeBy: none
+		sourceColumn: Years
+
+	column 'Effect %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 932ef632-bbb3-5dbe-bbb4-1d6b3aede09e
+		summarizeBy: none
+		sourceColumn: Effect %
+
+	column 'CI Low %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 18ee5887-03de-5a5d-94cb-7307ceed3ddb
+		summarizeBy: none
+		sourceColumn: CI Low %
+
+	column 'CI High %'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 52edd953-effc-5987-84fc-2d0211a944f0
+		summarizeBy: none
+		sourceColumn: CI High %
+
+	partition 'Study Event' = m
+		mode: import
+		source =
+				let
+					Source = LoadCsv("study_event"),
+					Renamed = Table.RenameColumns(Source, {{"event_day", "Event Day"}, {"years", "Years"}, {"effect_pct", "Effect %"}, {"ci_low_pct", "CI Low %"}, {"ci_high_pct", "CI High %"}}),
+					Typed = Table.TransformColumnTypes(Renamed, {{"Event Day", Int64.Type}, {"Years", Int64.Type}, {"Effect %", type number}, {"CI Low %", type number}, {"CI High %", type number}}, "en-US")
+				in
+					Typed
+

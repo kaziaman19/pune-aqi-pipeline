@@ -1,0 +1,18 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table 'City Day'
+ref table 'City'
+ref table 'Date'
+ref table 'Station Now'
+ref table 'Study Checks'
+ref table 'Study Years'
+ref table 'Study Event'
+

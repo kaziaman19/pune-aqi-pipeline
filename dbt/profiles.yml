@@ -1,0 +1,7 @@
+pune_aqi:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('AQI_DB_PATH', '../warehouse.duckdb') }}"
+      threads: 4

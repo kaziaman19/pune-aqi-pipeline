@@ -1,0 +1,7 @@
+sort_order,check,years,effect_pct,ci_low_pct,ci_high_pct,p_value,log_effect
+1,Primary: Pune vs Kerala,8,4.1,-17.4,31.3,0.7188,0.0402
+2,"Pune alone, no comparison",10,27.1,8.9,48.4,0.0078,0.2398
+3,Weather-adjusted,8,8.2,-19.7,45.7,0.5781,0.0788
+4,Nine Maharashtra cities vs Kerala,9,13.3,-8.0,39.5,0.1992,0.1247
+5,Window +1 to +2,7,17.5,-16.1,64.6,0.3281,0.1614
+6,Window 0 to +5,8,4.3,-15.7,29.1,0.6875,0.0421

@@ -1,0 +1,60 @@
+version: 2
+models:
+  - name: int_city_day_openaq
+    description: City AQI estimated from station PM2.5 and PM10 using CPCB breakpoints.
+    columns:
+      - name: aqi
+        data_tests:
+          - not_null
+          - in_range:
+              arguments: {min_value: 0, max_value: 500}
+  - name: int_city_day_live
+    description: Daily AQI from live snapshots taken nearest 4 pm.
+  - name: int_city_day
+    description: Best available AQI per city and day.
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [city, date]}
+
+unit_tests:
+  - name: aqi_estimate_follows_cpcb_breakpoints
+    description: PM2.5 of 75 sits halfway in the 60-90 band, so its sub-index is 150.
+    model: int_city_day_openaq
+    given:
+      - input: ref('stg_openaq_hourly')
+        format: sql
+        rows: |
+          select 'Pune' as city, 'A' as station_name, date '2026-01-02' as bulletin_date,
+                 p.parameter, p.value
+          from (values ('pm25', 75.0), ('pm10', 80.0)) p(parameter, value), range(24)
+    expect:
+      rows:
+        - {city: Pune, aqi: 150, prominent_pollutant: PM2.5, stations: 1}
+  - name: too_few_hours_gives_no_estimate
+    model: int_city_day_openaq
+    given:
+      - input: ref('stg_openaq_hourly')
+        format: sql
+        rows: |
+          select 'Pune' as city, 'A' as station_name, date '2026-01-02' as bulletin_date,
+                 'pm25' as parameter, 75.0 as value
+          from range(15)
+    expect:
+      rows: []
+  - name: official_bulletin_beats_other_sources
+    model: int_city_day
+    given:
+      - input: ref('stg_bulletins')
+        rows:
+          - {city: Pune, date: 2025-03-01, aqi: 100}
+      - input: ref('int_city_day_openaq')
+        rows:
+          - {city: Pune, date: 2025-03-01, aqi: 111}
+          - {city: Pune, date: 2026-03-01, aqi: 120}
+      - input: ref('int_city_day_live')
+        rows:
+          - {city: Pune, date: 2026-03-01, aqi: 99}
+    expect:
+      rows:
+        - {city: Pune, date: 2025-03-01, aqi: 100, source: CPCB bulletin}
+        - {city: Pune, date: 2026-03-01, aqi: 120, source: Station estimate}

@@ -1,0 +1,68 @@
+table 'Date'
+	lineageTag: 745e6213-24b4-5dd3-84fd-85ddc05674da
+
+	column 'Date'
+		dataType: dateTime
+		isKey
+		formatString: d mmm yyyy
+		lineageTag: 8f8ff1a1-821e-5a74-b41b-089c9aa04eed
+		summarizeBy: none
+		sourceColumn: Date
+
+	column 'Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 211b87a1-ea36-5390-9fed-9ce10ef43cb6
+		summarizeBy: none
+		sourceColumn: Year
+
+	column 'Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3336955c-7a76-545d-b447-a44a2a95defe
+		summarizeBy: none
+		sourceColumn: Month Number
+
+	column 'Month'
+		dataType: string
+		lineageTag: 139db2de-6f18-5ddc-af66-81ed27bced4b
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: 'Month Number'
+
+	column 'Day of Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 733bedb3-90c9-55b3-84cb-bef22b1c54bd
+		summarizeBy: none
+		sourceColumn: Day of Year
+
+	column 'Season'
+		dataType: string
+		lineageTag: 9cb90eee-2cd4-53be-ae65-53da39eeed56
+		summarizeBy: none
+		sourceColumn: Season
+
+	column 'Days from Diwali'
+		dataType: int64
+		formatString: 0
+		lineageTag: ee1516d7-df53-5335-b969-eb883e35028a
+		summarizeBy: none
+		sourceColumn: Days from Diwali
+
+	column 'Diwali Window'
+		dataType: boolean
+		lineageTag: 20a49fc8-82ff-59d8-add0-40f11eaefc0d
+		summarizeBy: none
+		sourceColumn: Diwali Window
+
+	partition 'Date' = m
+		mode: import
+		source =
+				let
+					Source = LoadCsv("dim_date"),
+					Renamed = Table.RenameColumns(Source, {{"date", "Date"}, {"year", "Year"}, {"month_number", "Month Number"}, {"month_name", "Month"}, {"day_of_year", "Day of Year"}, {"season", "Season"}, {"days_from_diwali", "Days from Diwali"}, {"is_diwali_window", "Diwali Window"}}),
+					Typed = Table.TransformColumnTypes(Renamed, {{"Date", type date}, {"Year", Int64.Type}, {"Month Number", Int64.Type}, {"Month", type text}, {"Day of Year", Int64.Type}, {"Season", type text}, {"Days from Diwali", Int64.Type}, {"Diwali Window", type logical}}, "en-US")
+				in
+					Typed
+

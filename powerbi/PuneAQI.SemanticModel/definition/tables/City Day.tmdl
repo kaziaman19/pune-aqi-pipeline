@@ -1,0 +1,92 @@
+table 'City Day'
+	lineageTag: f906d516-f285-5451-a15e-5bfd85d91e4b
+
+	measure 'Average AQI' = AVERAGE('City Day'[AQI])
+		formatString: 0
+		lineageTag: d6aa6c06-27c6-5792-9f0a-e4a023a78b66
+
+	measure 'Latest AQI' = VAR d = MAX('City Day'[Date]) RETURN CALCULATE(AVERAGE('City Day'[AQI]), 'City Day'[Date] = d)
+		formatString: 0
+		lineageTag: f1fc337c-276f-5926-ae3e-62bb8f91e5e5
+
+	measure 'Latest Date' = MAX('City Day'[Date])
+		formatString: d mmm yyyy
+		lineageTag: e4d745ea-af12-5f5a-95c5-cf9ecfd9fa9c
+
+	measure 'Days' = COUNTROWS('City Day')
+		formatString: #,0
+		lineageTag: a76de8e3-e252-5a95-b58d-63a83778b1e0
+
+	measure 'Poor or Worse Days %' = DIVIDE(CALCULATE(COUNTROWS('City Day'), 'City Day'[AQI] > 200), COUNTROWS('City Day'))
+		formatString: 0.0%
+		lineageTag: 62e18839-7efd-5dc4-a428-f140c804b157
+
+	column 'City'
+		dataType: string
+		lineageTag: 7ecdaa1c-8ef0-5a61-baac-3a2999cfe3f0
+		summarizeBy: none
+		sourceColumn: City
+
+	column 'Date'
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: f9cc17c1-2205-528d-867f-67c02b6385f9
+		summarizeBy: none
+		sourceColumn: Date
+
+	column 'AQI'
+		dataType: int64
+		formatString: 0
+		lineageTag: a14102a0-6a8e-5e4f-94fb-e57d5a33dfd9
+		summarizeBy: none
+		sourceColumn: AQI
+
+	column 'Category'
+		dataType: string
+		lineageTag: 934b41d7-7645-5779-acb3-a1fa6a9e0571
+		summarizeBy: none
+		sourceColumn: Category
+		sortByColumn: 'Category Order'
+
+	column 'Category Order'
+		dataType: int64
+		formatString: 0
+		lineageTag: bfcc30b5-e617-5c4f-adf6-9935f4c93cee
+		summarizeBy: none
+		sourceColumn: Category Order
+
+	column 'Main Pollutant'
+		dataType: string
+		lineageTag: ea030519-f3e0-59b6-b41c-0c2c93596f24
+		summarizeBy: none
+		sourceColumn: Main Pollutant
+
+	column 'Stations'
+		dataType: int64
+		formatString: 0
+		lineageTag: 98b80af6-0d2c-51e4-9523-a4731f5a6450
+		summarizeBy: none
+		sourceColumn: Stations
+
+	column 'Source'
+		dataType: string
+		lineageTag: cdf76578-4852-5f8d-9d53-919a8fc9a7f9
+		summarizeBy: none
+		sourceColumn: Source
+
+	column '30-Day Average'
+		dataType: double
+		lineageTag: 447d99d0-3e66-5723-926e-c1f857df66f9
+		summarizeBy: none
+		sourceColumn: 30-Day Average
+
+	partition 'City Day' = m
+		mode: import
+		source =
+				let
+					Source = LoadCsv("mart_city_day"),
+					Renamed = Table.RenameColumns(Source, {{"city", "City"}, {"date", "Date"}, {"aqi", "AQI"}, {"category", "Category"}, {"category_order", "Category Order"}, {"prominent_pollutant", "Main Pollutant"}, {"stations", "Stations"}, {"source", "Source"}, {"aqi_30d_avg", "30-Day Average"}}),
+					Typed = Table.TransformColumnTypes(Renamed, {{"City", type text}, {"Date", type date}, {"AQI", Int64.Type}, {"Category", type text}, {"Category Order", Int64.Type}, {"Main Pollutant", type text}, {"Stations", Int64.Type}, {"Source", type text}, {"30-Day Average", type number}}, "en-US")
+				in
+					Typed
+

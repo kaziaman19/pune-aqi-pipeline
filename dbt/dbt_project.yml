@@ -1,0 +1,28 @@
+name: pune_aqi
+version: "1.0.0"
+profile: pune_aqi
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+models:
+  pune_aqi:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: table
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts
+
+seeds:
+  pune_aqi:
+    +schema: seeds
+    stations:
+      +column_types: {location_id: bigint}
+
+flags:
+  send_anonymous_usage_stats: false

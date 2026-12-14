@@ -1,0 +1,26 @@
+{
+  "primary": {
+    "check": "Primary: Pune vs Kerala",
+    "years": 8,
+    "effect_pct": 4.1,
+    "ci_low_pct": -17.4,
+    "ci_high_pct": 31.3,
+    "p_value": 0.7188,
+    "log_effect": 0.0402
+  },
+  "significant_at_5pct": false,
+  "leave_one_out_range_pct": [
+    -3.5,
+    9.9
+  ],
+  "placebo_dates": 18,
+  "placebo_at_least_as_large": 14,
+  "pune_alone_placebo_max_pct": 27.8,
+  "pune_alone_placebo_at_least_as_large": 1,
+  "out_of_sample": [
+    {
+      "year": 2026,
+      "effect_pct": 225.8
+    }
+  ]
+}
