@@ -36,5 +36,5 @@ jobs:
           git add data/openaq data/weather exports docs/figures
           git diff --cached --quiet && exit 0
           git commit -m "Refresh data $(date -u +%F)"
-          git pull --rebase
+          git pull --rebase -X ours # if a local run published meanwhile, keep its version
           git push
