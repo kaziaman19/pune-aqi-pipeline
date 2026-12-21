@@ -6435,6 +6435,8 @@ Aurangabad (Maharashtra),2026-12-13,64,Satisfactory,2,PM10,1,Station estimate,81
 Aurangabad (Maharashtra),2026-12-14,72,Satisfactory,2,,3,Live snapshot,79.9
 Aurangabad (Maharashtra),2026-12-15,76,Satisfactory,2,PM10,1,Station estimate,78.9
 Aurangabad (Maharashtra),2026-12-16,71,Satisfactory,2,PM10,1,Station estimate,78.2
+Aurangabad (Maharashtra),2026-12-17,63,Satisfactory,2,PM10,1,Station estimate,76.8
+Aurangabad (Maharashtra),2026-12-18,65,Satisfactory,2,PM10,1,Station estimate,77.5
 Bengaluru,2015-05-02,132,Moderate,3,"CO, PM2.5",,CPCB bulletin,132.0
 Bengaluru,2015-05-03,49,Good,1,"CO, PM2.5",,CPCB bulletin,90.5
 Bengaluru,2015-05-04,46,Good,1,CO,,CPCB bulletin,75.7
@@ -14175,6 +14177,8 @@ Chandrapur,2026-12-13,187,Moderate,3,PM2.5,2,Station estimate,160.2
 Chandrapur,2026-12-14,191,Moderate,3,,2,Live snapshot,159.8
 Chandrapur,2026-12-15,120,Moderate,3,PM2.5,2,Station estimate,157.2
 Chandrapur,2026-12-16,144,Moderate,3,PM2.5,2,Station estimate,153.9
+Chandrapur,2026-12-17,184,Moderate,3,PM2.5,2,Station estimate,153.5
+Chandrapur,2026-12-18,164,Moderate,3,PM2.5,2,Station estimate,154.2
 Chennai,2015-05-01,87,Satisfactory,2,CO,,CPCB bulletin,87.0
 Chennai,2015-05-02,120,Moderate,3,PM2.5,,CPCB bulletin,103.5
 Chennai,2015-05-03,90,Satisfactory,2,PM2.5,,CPCB bulletin,99.0
@@ -41432,6 +41436,8 @@ Nagpur,2026-12-13,187,Moderate,3,PM2.5,1,Station estimate,217.4
 Nagpur,2026-12-14,121,Moderate,3,,4,Live snapshot,214.2
 Nagpur,2026-12-15,112,Moderate,3,PM10,1,Station estimate,210.1
 Nagpur,2026-12-16,199,Moderate,3,PM2.5,1,Station estimate,210.3
+Nagpur,2026-12-17,327,Very Poor,5,PM2.5,1,Station estimate,214.2
+Nagpur,2026-12-18,137,Moderate,3,PM2.5,1,Station estimate,211.8
 Nashik,2016-05-19,87,Satisfactory,2,PM10,1,CPCB bulletin,87.0
 Nashik,2016-05-23,62,Satisfactory,2,PM10,1,CPCB bulletin,74.5
 Nashik,2016-05-24,55,Satisfactory,2,PM10,1,CPCB bulletin,68.0
@@ -44882,6 +44888,8 @@ Nashik,2026-12-13,81,Satisfactory,2,PM10,2,Station estimate,136.3
 Nashik,2026-12-14,76,Satisfactory,2,,4,Live snapshot,131.4
 Nashik,2026-12-15,115,Moderate,3,PM10,2,Station estimate,128.2
 Nashik,2026-12-16,142,Moderate,3,PM10,2,Station estimate,128.0
+Nashik,2026-12-17,119,Moderate,3,PM10,2,Station estimate,127.0
+Nashik,2026-12-18,105,Moderate,3,PM10,2,Station estimate,124.4
 Navi Mumbai,2015-05-02,70,Satisfactory,2,PM10,,CPCB bulletin,70.0
 Navi Mumbai,2015-05-03,90,Satisfactory,2,PM10,,CPCB bulletin,80.0
 Navi Mumbai,2015-05-04,76,Satisfactory,2,PM10,,CPCB bulletin,78.7
@@ -49730,6 +49738,8 @@ Pimpri-Chinchwad,2026-12-13,140,Moderate,3,PM2.5,2,Station estimate,147.4
 Pimpri-Chinchwad,2026-12-14,151,Moderate,3,,6,Live snapshot,147.3
 Pimpri-Chinchwad,2026-12-15,141,Moderate,3,PM2.5,2,Station estimate,148.4
 Pimpri-Chinchwad,2026-12-16,250,Poor,4,PM2.5,2,Station estimate,152.9
+Pimpri-Chinchwad,2026-12-17,146,Moderate,3,PM2.5,2,Station estimate,153.7
+Pimpri-Chinchwad,2026-12-18,143,Moderate,3,PM2.5,2,Station estimate,152.9
 Pune,2015-08-20,130,Moderate,3,PM10,1,CPCB bulletin,130.0
 Pune,2015-08-21,106,Moderate,3,PM10,1,CPCB bulletin,118.0
 Pune,2015-08-22,96,Satisfactory,2,PM10,1,CPCB bulletin,110.7
@@ -53497,6 +53507,8 @@ Pune,2026-12-13,222,Poor,4,PM10,3,Station estimate,222.9
 Pune,2026-12-14,141,Moderate,3,,7,Live snapshot,219.2
 Pune,2026-12-15,232,Poor,4,PM10,3,Station estimate,220.0
 Pune,2026-12-16,295,Poor,4,PM2.5,3,Station estimate,223.4
+Pune,2026-12-17,231,Poor,4,PM2.5,3,Station estimate,224.1
+Pune,2026-12-18,218,Poor,4,PM10,3,Station estimate,222.4
 Solapur,2016-01-12,255,Poor,4,CO,1,CPCB bulletin,255.0
 Solapur,2016-01-13,171,Moderate,3,PM10,1,CPCB bulletin,213.0
 Solapur,2016-01-14,150,Moderate,3,PM10,1,CPCB bulletin,192.0
@@ -56834,6 +56846,8 @@ Solapur,2026-12-13,115,Moderate,3,PM10,2,Station estimate,94.9
 Solapur,2026-12-14,140,Moderate,3,,3,Live snapshot,96.4
 Solapur,2026-12-15,109,Moderate,3,PM10,2,Station estimate,96.7
 Solapur,2026-12-16,110,Moderate,3,PM10,2,Station estimate,97.2
+Solapur,2026-12-17,103,Moderate,3,PM10,2,Station estimate,96.7
+Solapur,2026-12-18,114,Moderate,3,PM10,2,Station estimate,97.3
 Thane,2016-09-01,38,Good,1,PM10,1,CPCB bulletin,38.0
 Thane,2016-09-02,40,Good,1,CO,1,CPCB bulletin,39.0
 Thane,2016-09-03,41,Good,1,CO,1,CPCB bulletin,39.7
@@ -63011,6 +63025,8 @@ Thiruvananthapuram,2026-12-13,76,Satisfactory,2,PM10,2,Station estimate,82.3
 Thiruvananthapuram,2026-12-14,59,Satisfactory,2,,1,Live snapshot,82.0
 Thiruvananthapuram,2026-12-15,49,Good,1,PM10,2,Station estimate,81.2
 Thiruvananthapuram,2026-12-16,46,Good,1,PM10,2,Station estimate,72.0
+Thiruvananthapuram,2026-12-17,46,Good,1,PM10,2,Station estimate,70.9
+Thiruvananthapuram,2026-12-18,60,Satisfactory,2,PM10,2,Station estimate,70.3
 Thrissur,2020-10-13,51,Satisfactory,2,PM10,1,CPCB bulletin,51.0
 Thrissur,2020-10-14,49,Good,1,PM10,1,CPCB bulletin,50.0
 Thrissur,2020-10-15,48,Good,1,PM10,1,CPCB bulletin,49.3
