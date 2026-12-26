@@ -14185,6 +14185,7 @@ Chandrapur,2026-12-18,164,Moderate,3,PM2.5,2,Station estimate,154.2
 Chandrapur,2026-12-19,141,Moderate,3,PM2.5,2,Station estimate,154.1
 Chandrapur,2026-12-20,147,Moderate,3,PM2.5,2,Station estimate,153.0
 Chandrapur,2026-12-21,165,Moderate,3,PM2.5,2,Station estimate,155.0
+Chandrapur,2026-12-22,148,Moderate,3,PM2.5,2,Station estimate,157.3
 Chennai,2015-05-01,87,Satisfactory,2,CO,,CPCB bulletin,87.0
 Chennai,2015-05-02,120,Moderate,3,PM2.5,,CPCB bulletin,103.5
 Chennai,2015-05-03,90,Satisfactory,2,PM2.5,,CPCB bulletin,99.0
@@ -41447,6 +41448,7 @@ Nagpur,2026-12-18,137,Moderate,3,PM2.5,1,Station estimate,211.8
 Nagpur,2026-12-19,125,Moderate,3,PM10,1,Station estimate,209.5
 Nagpur,2026-12-20,223,Poor,4,PM2.5,1,Station estimate,208.8
 Nagpur,2026-12-21,214,Poor,4,PM2.5,1,Station estimate,211.8
+Nagpur,2026-12-22,224,Poor,4,PM2.5,1,Station estimate,215.5
 Nashik,2016-05-19,87,Satisfactory,2,PM10,1,CPCB bulletin,87.0
 Nashik,2016-05-23,62,Satisfactory,2,PM10,1,CPCB bulletin,74.5
 Nashik,2016-05-24,55,Satisfactory,2,PM10,1,CPCB bulletin,68.0
@@ -44902,6 +44904,7 @@ Nashik,2026-12-18,105,Moderate,3,PM10,2,Station estimate,124.4
 Nashik,2026-12-19,145,Moderate,3,PM10,2,Station estimate,124.6
 Nashik,2026-12-20,116,Moderate,3,PM10,2,Station estimate,124.1
 Nashik,2026-12-21,130,Moderate,3,PM10,2,Station estimate,121.2
+Nashik,2026-12-22,130,Moderate,3,PM10,2,Station estimate,118.8
 Navi Mumbai,2015-05-02,70,Satisfactory,2,PM10,,CPCB bulletin,70.0
 Navi Mumbai,2015-05-03,90,Satisfactory,2,PM10,,CPCB bulletin,80.0
 Navi Mumbai,2015-05-04,76,Satisfactory,2,PM10,,CPCB bulletin,78.7
@@ -49755,6 +49758,7 @@ Pimpri-Chinchwad,2026-12-18,143,Moderate,3,PM2.5,2,Station estimate,152.9
 Pimpri-Chinchwad,2026-12-19,202,Poor,4,PM2.5,2,Station estimate,155.5
 Pimpri-Chinchwad,2026-12-20,182,Moderate,3,PM2.5,2,Station estimate,157.9
 Pimpri-Chinchwad,2026-12-21,259,Poor,4,PM2.5,2,Station estimate,161.7
+Pimpri-Chinchwad,2026-12-22,262,Poor,4,PM2.5,2,Station estimate,166.6
 Pune,2015-08-20,130,Moderate,3,PM10,1,CPCB bulletin,130.0
 Pune,2015-08-21,106,Moderate,3,PM10,1,CPCB bulletin,118.0
 Pune,2015-08-22,96,Satisfactory,2,PM10,1,CPCB bulletin,110.7
@@ -53527,6 +53531,7 @@ Pune,2026-12-18,218,Poor,4,PM10,3,Station estimate,222.4
 Pune,2026-12-19,298,Poor,4,PM2.5,3,Station estimate,226.3
 Pune,2026-12-20,277,Poor,4,PM2.5,3,Station estimate,229.9
 Pune,2026-12-21,317,Very Poor,5,PM2.5,3,Station estimate,233.3
+Pune,2026-12-22,310,Very Poor,5,PM2.5,3,Station estimate,237.3
 Solapur,2016-01-12,255,Poor,4,CO,1,CPCB bulletin,255.0
 Solapur,2016-01-13,171,Moderate,3,PM10,1,CPCB bulletin,213.0
 Solapur,2016-01-14,150,Moderate,3,PM10,1,CPCB bulletin,192.0
@@ -56869,6 +56874,7 @@ Solapur,2026-12-18,114,Moderate,3,PM10,2,Station estimate,97.3
 Solapur,2026-12-19,102,Moderate,3,PM10,2,Station estimate,97.6
 Solapur,2026-12-20,103,Moderate,3,PM10,2,Station estimate,97.5
 Solapur,2026-12-21,98,Satisfactory,2,PM10,2,Station estimate,97.2
+Solapur,2026-12-22,107,Moderate,3,PM2.5,1,Station estimate,97.2
 Thane,2016-09-01,38,Good,1,PM10,1,CPCB bulletin,38.0
 Thane,2016-09-02,40,Good,1,CO,1,CPCB bulletin,39.0
 Thane,2016-09-03,41,Good,1,CO,1,CPCB bulletin,39.7
@@ -63051,6 +63057,7 @@ Thiruvananthapuram,2026-12-18,60,Satisfactory,2,PM10,2,Station estimate,70.3
 Thiruvananthapuram,2026-12-19,84,Satisfactory,2,PM10,2,Station estimate,70.4
 Thiruvananthapuram,2026-12-20,85,Satisfactory,2,PM10,2,Station estimate,70.6
 Thiruvananthapuram,2026-12-21,78,Satisfactory,2,PM10,2,Station estimate,70.4
+Thiruvananthapuram,2026-12-22,64,Satisfactory,2,PM10,2,Station estimate,69.0
 Thrissur,2020-10-13,51,Satisfactory,2,PM10,1,CPCB bulletin,51.0
 Thrissur,2020-10-14,49,Good,1,PM10,1,CPCB bulletin,50.0
 Thrissur,2020-10-15,48,Good,1,PM10,1,CPCB bulletin,49.3
@@ -64807,3 +64814,4 @@ Thrissur,2026-12-16,59,Satisfactory,2,PM10,1,Station estimate,56.9
 Thrissur,2026-12-19,59,Satisfactory,2,PM10,1,Station estimate,57.4
 Thrissur,2026-12-20,57,Satisfactory,2,PM10,1,Station estimate,57.6
 Thrissur,2026-12-21,58,Satisfactory,2,PM10,1,Station estimate,58.0
+Thrissur,2026-12-22,61,Satisfactory,2,PM10,1,Station estimate,58.3
